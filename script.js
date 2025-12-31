@@ -69,6 +69,9 @@ function renderTodos() {
 function createTodoElement(todo, index) {
     const li = document.createElement('li');
     li.className = 'todo-item';
+    if (todo.completed) {
+        li.classList.add('completed');
+    }
     
     const span = document.createElement('span');
     span.className = 'todo-text';
@@ -84,7 +87,7 @@ function createTodoElement(todo, index) {
     deleteBtn.className = 'delete-btn';
     deleteBtn.textContent = 'Delete';
     deleteBtn.onclick = function() {
-        deleteTodo(index);
+        deleteTodo(index, li);
     };
     
     li.appendChild(span);
@@ -124,10 +127,16 @@ function toggleTodoComplete(index) {
 }
 
 // Delete todo
-function deleteTodo(index) {
-    todos.splice(index, 1);
-    saveTodos();
-    renderTodos();
+function deleteTodo(index, element) {
+    // Add delete animation
+    element.classList.add('deleting');
+    
+    // Wait for animation to complete before removing
+    setTimeout(() => {
+        todos.splice(index, 1);
+        saveTodos();
+        renderTodos();
+    }, 400);
 }
 
 // Event listeners
