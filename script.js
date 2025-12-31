@@ -20,6 +20,9 @@ function addTodo() {
     const span = document.createElement('span');
     span.className = 'todo-text';
     span.textContent = todoText;
+    span.onclick = function() {
+        span.classList.toggle('completed');
+    };
     
     // Create delete button
     const deleteBtn = document.createElement('button');
