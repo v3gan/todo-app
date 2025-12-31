@@ -9,6 +9,9 @@ const themeIcon = document.querySelector('.theme-icon');
 const TODOS_KEY = 'todos';
 const THEME_KEY = 'theme';
 
+// Animation duration (must match CSS animation duration)
+const DELETE_ANIMATION_DURATION = 400;
+
 // Todo array
 let todos = [];
 
@@ -136,7 +139,7 @@ function deleteTodo(index, element) {
         todos.splice(index, 1);
         saveTodos();
         renderTodos();
-    }, 400);
+    }, DELETE_ANIMATION_DURATION);
 }
 
 // Event listeners
